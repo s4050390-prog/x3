@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просто пінгвін 🐧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #e0f2fe;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.chaos {
+            animation: bgDisco 0.35s infinite;
+        }
+
+        @keyframes bgDisco {
+            0% { background: #ff0055; }
+            25% { background: #00ff88; }
+            50% { background: #00ccff; }
+            75% { background: #ffcc00; }
+            100% { background: #aa00ff; }
+        }
+
+        .counter {
+            position: fixed;
+            top: 20px;
+            right: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0369a1;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 18px 28px;
+            border-radius: 24px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 45px;
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            max-width: 90%;
+            transition: transform 0.15s ease;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 14px 14px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent;
+        }
+
+        .penguin-wrapper {
+            cursor: pointer;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .penguin-wrapper:active {
+            transform: scale(0.9) rotate(-3deg);
+        }
+
+        .penguin {
+            width: 240px;
+            height: 120px;
+            background: #1e293b;
+            border-radius: 100px 120px 60px 60px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.25);
+        }
+
+        .belly {
+            width: 150px;
+            height: 65px;
+            background: #f8fafc;
+            border-radius: 50px 50px 40px 40px;
+            position: absolute;
+            bottom: 4px;
+            left: 45px;
+        }
+
+        .eye {
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            border-radius: 50%;
+            position: absolute;
+            top: 32px;
+            left: 38px;
+        }
+
+        .eye::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            background: #0f172a;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 3px;
+        }
+
+        .cheek {
+            width: 16px;
+            height: 10px;
+            background: #fb7185;
+            border-radius: 50%;
+            position: absolute;
+            top: 52px;
+            left: 48px;
+            opacity: 0.8;
+        }
+
+        .beak {
+            width: 34px;
+            height: 20px;
+            background: #f59e0b;
+            border-radius: 50% 10px 10px 50%;
+            position: absolute;
+            top: 42px;
+            left: -22px;
+        }
+
+        .wing {
+            width: 85px;
+            height: 36px;
+            background: #0f172a;
+            border-radius: 40px;
+            position: absolute;
+            top: 55px;
+            left: 85px;
+            transform: rotate(-10deg);
+            transition: transform 0.2s ease;
+        }
+
+        .penguin-wrapper:hover .wing {
+            transform: rotate(-22deg);
+        }
+
+        .feet {
+            width: 28px;
+            height: 38px;
+            background: #f59e0b;
+            border-radius: 15px;
+            position: absolute;
+            bottom: 12px;
+            right: -14px;
+            transform: rotate(25deg);
+            z-index: -1;
+        }
+
+        .spin-crazy {
+            animation: spinCrazy 0.4s linear infinite;
+        }
+
+        @keyframes spinCrazy {
+            0% { transform: rotate(0deg) scale(1.2); }
+            50% { transform: rotate(180deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1.2); }
+        }
+
+        .fish {
+            position: fixed;
+            top: -50px;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="counter" id="counter">Кліків: 0</div>
+
+    <div class="speech-bubble" id="bubble">... (просто лежу)</div>
+
+    <div class="penguin-wrapper" id="penguin" onclick="pokePenguin()">
+        <div class="penguin">
+            <div class="beak"></div>
+            <div class="eye"></div>
+            <div class="cheek"></div>
+            <div class="belly"></div>
+            <div class="wing"></div>
+            <div class="feet"></div>
+        </div>
+    </div>
+
+    <script>
+        let clicks = 0;
+        let isChaos = false;
+
+        const phrases = [
+            "Кря.",
+            "Не чіпай, я відпочиваю.",
+            "Де моя риба?",
+            "Сенсу немає, іди далі.",
+            "Ай!",
+            "Я просто кабачок у смокінгу.",
+            "Навіщо ти це робиш?",
+            "Я лежу. Не заважай.",
+            "У мене лапки.",
+            "Може, краще підеш поїси?",
+            "Пінгвін не працює.",
+            "Тиц-тиц... і що далі?"
+        ];
+
+        const chaosPhrases = [
+            "🚨 РИБНИЙ АПОКАЛІПСИС! 🐟🔥",
+            "🌪️ ТУРБО-ПІНГВІН АКТИВОВАНО! 🐧⚡",
+            "🎉 ДИСКОТЕКА В АНТАРКТИДІ! 🪩🐠",
+            "💥 ТИ ЗЛАМАВ ПІНГВІНА! 🦐🚀"
+        ];
+
+        function pokePenguin() {
+            if (isChaos) return;
+
+            clicks++;
+            document.getElementById('counter').innerText = `Кліків: ${clicks}`;
+
+            const bubble = document.getElementById('bubble');
+            bubble.style.transform = 'scale(1.12)';
+            setTimeout(() => bubble.style.transform = 'scale(1)', 150);
+
+            if (clicks % 10 === 0) {
+                triggerChaos();
+            } else {
+                const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+                bubble.innerText = randomPhrase;
+            }
+        }
+
+        function triggerChaos() {
+            isChaos = true;
+            const bubble = document.getElementById('bubble');
+            const penguin = document.getElementById('penguin');
+
+            document.body.classList.add('chaos');
+            penguin.classList.add('spin-crazy');
+            bubble.innerText = chaosPhrases[Math.floor(Math.random() * chaosPhrases.length)];
+
+            const fishInterval = setInterval(() => {
+                const fish = document.createElement('div');
+                fish.classList.add('fish');
+                const items = ['🐟', '🐠', '🐡', '🦐', '🐧'];
+                fish.innerText = items[Math.floor(Math.random() * items.length)];
+                fish.style.left = Math.random() * 100 + 'vw';
+                fish.style.animationDuration = (Math.random() * 1.2 + 0.8) + 's';
+                document.body.appendChild(fish);
+
+                setTimeout(() => fish.remove(), 2500);
+            }, 80);
+
+            // Через 3 секунди хаос закінчується і можна клікати далі
+            setTimeout(() => {
+                clearInterval(fishInterval);
+                document.body.classList.remove('chaos');
+                penguin.classList.remove('spin-crazy');
+                bubble.innerText = "Фух... Поїхали далі 🧊";
+                isChaos = false;
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
